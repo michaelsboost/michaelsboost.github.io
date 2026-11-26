@@ -49,6 +49,13 @@ window.App = function App() {
         color: 'emerald'
       },
       {
+        name: 'Maqeena',
+        description: 'A free and open-source visual web development tool.',
+        image: 'https://raw.githubusercontent.com/michaelsboost/maqeena/main/imgs/promo.png',
+        url: 'https://michaelsboost.com/maqeena/',
+        color: 'teal'
+      },
+      {
         name: 'Go Vegan',
         description: 'See what your choices cause.',
         image: 'https://raw.githubusercontent.com/michaelsboost/govegan/main/imgs/promo.png',
@@ -182,16 +189,9 @@ window.App = function App() {
         color: 'blue'
       },
       {
-        name: 'LifeOS',
-        description: 'Personal resilience and life management dashboard.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/LifeOS/main/imgs/screenshot.jpeg',
-        url: 'https://michaelsboost.com/LifeOS/',
-        color: 'teal'
-      },
-      {
         name: 'The Trading Game',
-        description: 'Binary options simulator focused on edge, payouts, and probability',
-        image: 'https://raw.githubusercontent.com/michaelsboost/TheTradingGame/gh-pages/imgs/screenshot.jpeg',
+        description: 'Multi-market Monte Carlo trading simulator focused on statistical expectancy, risk management, and probability analysis',
+        image: 'https://raw.githubusercontent.com/michaelsboost/TheTradingGame/gh-pages/imgs/promo.png',
         url: 'https://michaelsboost.github.io/TheTradingGame/',
         color: 'purple'
       }
