@@ -1,0 +1,1 @@
+document.getElementById("fs-year").textContent = new Date().getFullYear();

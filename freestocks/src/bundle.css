@@ -1,0 +1,16 @@
+/* FinanceHub monochrome style; explicit link display fixes inline anchor sizing. */
+.fs-app {font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#000;color:#fff;}
+.fs-content {width:100%;max-width:1280px;min-width:0;}
+.fs-links > a {display:block;text-decoration:none;overflow-wrap:anywhere;}
+.fs-app hr {border-top:1px solid #fff;}
+.fs-app a:focus-visible,.fs-app button:focus-visible,.fs-app input:focus-visible {outline:2px solid #fff;outline-offset:3px;}
+.fs-social i {font-size:1.5rem;}
+.fs-social a[aria-label="LinkedIn"] {color:#0967c2;}
+.fs-social a[aria-label="Dribbble"] {color:#eb117d;}
+.fs-social a[aria-label="Donate"] {color:#f87171;}
+@media(min-width:768px){.fs-social i{font-size:3rem;}}
+@media(max-width:639px){.fs-links>a{padding-inline:1rem;}}
+
+  @tailwind base;
+@tailwind components;
+@tailwind utilities;
