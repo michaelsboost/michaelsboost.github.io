@@ -109,3 +109,23 @@ footer a:hover > svg path:not(.no-animation) {
               fill var(--theme-transition-speed) var(--theme-transition-timing),
               stroke var(--theme-transition-speed) var(--theme-transition-timing);
 }
+/* Keep the GitHub catalog controls understated. */
+.project-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.project-controls input {
+  flex-basis: 100%;
+}
+.project-status, .project-refresh {
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+.project-refresh {
+  margin-left: auto;
+}
+.project-refresh:disabled {
+  opacity: 0.4;
+}

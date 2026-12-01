@@ -12,6 +12,7 @@ window.App = function App() {
       });
 
       this.setView();
+      this.loadProjects();
     },
     view: window.location.hash || "#bio",
     setView() {
@@ -40,162 +41,65 @@ window.App = function App() {
     },
     activeCategory: 'apps',
     categories: ['apps', 'books'],
-    apps: [
-      {
-        name: 'Budjut',
-        description: 'Smart budgeting without the noise. Track income, expenses, savings goals, and financial health privately in your browser.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/Budjut/gh-pages/imgs/header.png',
-        url: 'https://michaelsboost.com/Budjut/',
-        color: 'emerald'
-      },
-      {
-        name: 'Maqeena',
-        description: 'A free and open-source visual web development tool.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/maqeena/main/imgs/promo.png',
-        url: 'https://michaelsboost.com/maqeena/',
-        color: 'teal'
-      },
-      {
-        name: 'Go Vegan',
-        description: 'See what your choices cause.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/govegan/main/imgs/promo.png',
-        url: 'https://michaelsboost.com/govegan/',
-        color: 'rose'
-      },
-      {
-        name: 'Zerra',
-        description: 'Sustainability and zero-waste action for reducing everyday environmental impact.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/Zerra/main/imgs/promo.png',
-        url: 'https://michaelsboost.com/Zerra/',
-        color: 'green'
-      },
-      {
-        name: 'Femscape',
-        description: 'An educational hub for understanding feminism, gender equality, history, and social issues through research, empathy, and practical action.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/femscape/main/imgs/promo.png',
-        url: 'https://michaelsboost.com/femscape/',
-        color: 'purple'
-      },
-      {
-        name: 'Civilis',
-        description: 'Monte Carlo civilization simulator modeling collapse risk, sustainability, resilience, governance systems, and Kardashev-scale energy progression.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/Civilis/main/imgs/short.png',
-        url: 'https://michaelsboost.com/Civilis/',
-        color: 'sky'
-      },
-      {
-        name: 'kodeWeave',
-        description: 'A revolutionary live coding playground',
-        image: 'https://raw.githubusercontent.com/michaelsboost/kodeWeave/main/imgs/header.png',
-        url: 'https://michaelsboost.com/kodeWeave/',
-        color: 'yellow'
-      },
-      {
-        name: 'CamDesk',
-        description: 'Privacy-first webcam studio with photo capture, video recording, Picture-in-Picture, offline support, and PWA installation.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/CamDesk/gh-pages/imgs/screenshot.png',
-        url: 'https://michaelsboost.com/CamDesk',
-        color: 'cyan'
-      },
-      {
-        name: 'Urban Forager',
-        description: 'Explore 174 plants, trees, shrubs, vines, and fungi with photos and detailed dossiers covering identification, lookalikes, edibility, nutrition, medicinal and Indigenous uses, ethnobotany, and safety. Learn responsible foraging through 12 ethical principles, explore educational videos, and download printable field guides.',
-        url: 'https://michaelsboost.com/Urban-Forager/',
-        image: 'https://raw.githubusercontent.com/michaelsboost/Urban-Forager/main/imgs/promo.png',
-        color: 'green'
-      },
-      {
-        name: 'Rockford Resilience Hub',
-        description: 'Offline-first community resource hub connecting Rockford residents to food, shelter, aid, health, and resilience resources.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/RockfordResilienceHub/main/imgs/screenshot.jpeg',
-        url: 'https://michaelsboost.com/RockfordResilienceHub/',
-        color: 'violet'
-      },
-      {
-        name: 'The Black Archive',
-        description: 'An open research archive for exploring evidence, testimony, hidden history, and unexplained phenomena.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/TheBlackArchive/main/imgs/promo.png',
-        url: 'https://michaelsboost.com/TheBlackArchive/',
-        color: 'slate'
-      },
-      {
-        name: 'Felz Books',
-        description: 'A free and open knowledge archive preserving books and making information accessible.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/felzbooks/refs/heads/main/imgs/promo.png',
-        url: 'https://michaelsboost.com/felzbooks/',
-        color: 'amber'
-      },
-      {
-        name: 'Motiv8',
-        description: 'Mindset switcher for focus, discipline, resilience, recovery, confidence, and presence with motivational quotes and offline PWA support.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/motiv8/main/imgs/screenshot.jpeg',
-        url: 'https://michaelsboost.com/motiv8/',
-        color: 'lime'
-      },
-      {
-        name: 'RITE',
-        description: 'Minimal workout timer for athletic training',
-        image: 'https://raw.githubusercontent.com/michaelsboost/Rite/gh-pages/imgs/screenshot.jpeg',
-        url: 'http://michaelsboost.github.io/Rite/',
-        color: 'red'
-      },
-      {
-        name: 'The Deck',
-        description: 'Hub for card-based games and conversation apps',
-        image: 'https://raw.githubusercontent.com/michaelsboost/the-deck/main/imgs/screenshot.jpeg',
-        url: 'http://michaelsboost.github.io/the-deck',
-        color: 'yellow'
-      },
-      {
-        name: 'Love, Dad.',
-        description: 'Daily emotional support and confidence-building messages for your child.',
-        url: 'https://michaelsboost.com/lovedad/',
-        image: 'https://raw.githubusercontent.com/michaelsboost/lovedad/main/imgs/header.png',
-        color: 'rose'
-      },
-      {
-        name: '50/50 Experiment',
-        description: 'Probability and randomness simulator exploring streaks, variance, outcomes, and statistical behavior over time.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/5050/main/imgs/screenshot.png',
-        url: 'https://michaelsboost.com/5050/',
-        color: 'rose'
-      },
-      {
-        name: 'Eye Workout',
-        description: 'Eye exercise and visual-relaxation routines for screen-heavy days.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/Eye-Workout/gh-pages/screenshot2.png',
-        url: 'http://michaelsboost.github.io/Eye-Workout',
-        color: 'indigo'
-      },
-      {
-        name: 'ChartDojo',
-        description: 'Learn technical analysis through gamified chart pattern challenges',
-        image: 'https://raw.githubusercontent.com/michaelsboost/ChartDojo/main/imgs/screenshot-2.jpeg',
-        url: 'http://michaelsboost.github.io/ChartDojo',
-        color: 'green'
-      },
-      {
-        name: 'CandleEdge',
-        description: 'Client-side candlestick and market structure analysis engine with historical probability statistics, pattern detection, chart overlays, and transparent deterministic analytics.',
-        image: 'https://raw.githubusercontent.com/michaelsboost/CandleEdge/main/imgs/banner.png',
-        url: 'https://michaelsboost.com/CandleEdge/',
-        color: 'amber'
-      },
-      {
-        name: 'Strategy Arena',
-        description: 'Monte Carlo trading strategy stress testing laboratory',
-        image: 'https://raw.githubusercontent.com/michaelsboost/StrategyArena/main/imgs/screenshot.jpeg',
-        url: 'https://michaelsboost.com/StrategyArena/',
-        color: 'blue'
-      },
-      {
-        name: 'The Trading Game',
-        description: 'Multi-market Monte Carlo trading simulator focused on statistical expectancy, risk management, and probability analysis',
-        image: 'https://raw.githubusercontent.com/michaelsboost/TheTradingGame/gh-pages/imgs/promo.png',
-        url: 'https://michaelsboost.github.io/TheTradingGame/',
-        color: 'purple'
+    apps: [],
+    projectStatus: 'Loading projects from GitHub…',
+    projectQuery: '',
+    get filteredApps() {
+      const q = this.projectQuery.trim().toLowerCase();
+      return this.apps.filter(a => [a.name, a.description, ...a.tags].join(' ').toLowerCase().includes(q));
+    },
+    async loadProjects() {
+      if (this.projectsLoading) return;
+      this.projectsLoading = true;
+      const key = 'michaelsboost-projects-v1';
+      try {
+        this.apps = JSON.parse(localStorage.getItem(key)) || [];
+      } catch {
+        // Storage may be unavailable.
       }
-    ],
+      try {
+        const repos = [];
+        for (let page = 1; ; page++) {
+          const response = await fetch(`https://api.github.com/users/michaelsboost/repos?type=owner&per_page=100&page=${page}`);
+          if (!response.ok) throw new Error('GitHub ' + response.status);
+          const batch = await response.json();
+          repos.push(...batch);
+          if (batch.length < 100) break;
+        }
+        const safe = value => {
+          try {
+            const u = new URL(value);
+            return u.protocol === 'https:' ? u.href : '';
+          } catch {
+            return '';
+          }
+        };
+        this.apps = repos.filter(r => !r.disabled && !r.private).map(r => {
+          const base = `https://raw.githubusercontent.com/michaelsboost/${encodeURIComponent(r.name)}/${encodeURIComponent(r.default_branch)}/imgs/`;
+          return {
+            name: r.name,
+            description: r.description || '',
+            tags: r.topics || [],
+            image: base + 'promo.png',
+            repo: safe(r.html_url),
+            url: (safe(r.homepage) || (r.has_pages ? `https://michaelsboost.github.io/${encodeURIComponent(r.name)}/` : '')).replace(/^https:\/\/michaelsboost\.github\.io(?=\/|$)/i, 'https://michaelsboost.com')
+          };
+        }).sort((a,b) => a.name.localeCompare(b.name));
+        this.projectStatus = `${this.apps.length} projects · Synced with GitHub`;
+        try {
+          localStorage.setItem(key, JSON.stringify(this.apps));
+        } catch {
+          // The live catalog remains available.
+        }
+      } catch {
+        this.projectStatus = this.apps.length
+          ? 'GitHub unavailable · Showing cached projects'
+          : 'Unable to load projects. Browse GitHub below or retry.';
+      } finally {
+        this.projectsLoading = false;
+      }
+    },
+    projectsLoading: false,
     books: [
       // Survival (Most Important)
       {

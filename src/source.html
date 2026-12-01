@@ -471,19 +471,25 @@
           
                   <!-- Apps Grid -->
                   <section class="max-w-7xl mx-auto">
-                    <h3 class="text-3xl font-bold mb-8" :class="{'text-white': dark, 'text-gray-900': !dark}">More Amazing Apps</h3>
+                    <h3 class="text-3xl font-bold mb-8" :class="{'text-white': dark, 'text-gray-900': !dark}">All Projects</h3>
+                    <div class="mb-6 project-controls">
+                      <input type="search" x-model="projectQuery" placeholder="Search projects, descriptions, topics" aria-label="Search projects" class="w-full p-4 rounded-xl border bg-transparent">
+                      <p class="project-status" role="status" x-text="projectStatus"></p>
+                      <button type="button" @click="loadProjects()" :disabled="projectsLoading" class="project-refresh font-semibold">Refresh ↻</button>
+                      <p x-show="apps.length && !filteredApps.length">No matching projects.</p>
+                    </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-                      <template x-for="app in apps" :key="app.name">
-                        <div class="group relative rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden border" :class="{'bg-gray-900 border-gray-800': dark, 'bg-white border-gray-300': !dark, [`hover:border-${app.color}-500/30`]: true}">
-                          <div class="relative h-48 overflow-hidden">
-                            <img :src="app.image" :alt="app.name" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                      <template x-for="app in filteredApps" :key="app.name">
+                        <div class="group relative rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden border" :class="{'bg-gray-900 border-gray-800': dark, 'bg-white border-gray-300': !dark}">
+                          <div class="relative h-48 overflow-hidden" x-data="{ missing: false }" x-show="!missing">
+                            <img :src="app.image" :alt="app.name" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" loading="lazy" @error="missing = true">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                           </div>
                           <div class="p-6">
                             <h4 class="text-xl font-bold mb-2" :class="{'text-white': dark, 'text-gray-900': !dark}" x-text="app.name"></h4>
                             <p class="mb-4" :class="{'text-gray-400': dark, 'text-gray-600': !dark}" x-text="app.description"></p>
-                            <a :href="app.url" target="_blank" class="inline-flex items-center font-semibold group-hover:translate-x-2 transition-transform duration-300" :class="{[`text-${app.color}-400`]: dark, [`text-${app.color}-600`]: !dark}">
-                              Explore <span class="ml-1">→</span>
+                            <a :href="app.url || app.repo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                              <span x-text="app.url ? 'Explore' : 'View project'"></span> <span class="ml-1">→</span>
                             </a>
                           </div>
                         </div>
