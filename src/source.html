@@ -1,6 +1,208 @@
-<div x-data="App()" x-init="init()" class="absolute inset-0 bg-white text-black transition-all"
-  :class="{'dark:bg-black dark:text-white': dark}">
-  <header class="absolute -top-1 -inset-x-1 z-10">
+<div id="cinema">
+  <canvas aria-hidden="true" id="field"></canvas>
+  <header class="hud">
+    <button aria-label="Restart experience" id="brand">MB / 01</button>
+    <div>
+      <button id="sound">Sound off</button>
+      <button data-archive="#nav">Explore ↗</button>
+    </div>
+  </header>
+  <main id="journey">
+    <section class="scene s0" data-index="0" style="--photo:url('imgs/avatar.jpg')">
+      <div class="image"></div>
+      <div class="copy">
+        <div class="framecode">RECONNECT / 01 
+          <span>●</span>
+        </div>
+        <span class="chapter">01 / HUMAN</span>
+        <h1>Michael Schwartz.</h1>
+        <p>Human. Builder. Advocate.</p>
+        <button id="silentEntry">Enter silently ↓</button>
+        <button id="enterJourney">Enter with sound ↓</button>
+        <small>Content warning: this journey contains real footage of war, displacement, animal suffering, slaughter and environmental destruction. Continue at your discretion.</small>
+      </div>
+    </section>
+    <section class="scene s1" data-index="1" style="--photo:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=1800&amp;q=85')">
+      <div class="image"></div>
+      <video class="cinematic-video" muted="" playsinline="" preload="none"></video>
+      <div class="filmshade"></div>
+      <div class="copy">
+        <div class="framecode">RECONNECT / 02 
+          <span>●</span>
+        </div>
+        <span class="chapter">02 / LIFE</span>
+        <h1>We belong.</h1>
+        <p>One living planet.</p>
+      </div>
+      <div class="media-credit">
+        <a class="clip-source" rel="noopener" target="_blank">Source</a>
+        <button aria-label="Next film clip" class="clip-next">Next film ↗</button>
+        <span class="clip-status" role="status"></span>
+      </div>
+    </section>
+    <section class="scene s2" data-index="2" style="--photo:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&amp;fit=crop&amp;w=1800&amp;q=85')">
+      <div class="image"></div>
+      <video class="cinematic-video" muted="" playsinline="" preload="none"></video>
+      <div class="chapter-panel">
+        <div class="copy">
+          <div class="framecode">RECONNECT / 03 
+            <span>●</span>
+          </div>
+          <span class="chapter">03 / FRACTURE</span>
+          <h1>We forgot.</h1>
+          <p>Each other. Ourselves.</p>
+          <div class="panel-actions">
+            <button class="film" data-film="human">Witness human conflict ↗</button>
+          </div>
+          <small>Warning: potentially disturbing reporting.</small>
+        </div>
+        <div class="media-credit">
+          <a class="clip-source" rel="noopener" target="_blank">Source</a>
+          <button aria-label="Next film clip" class="clip-next">Next film ↗</button>
+          <span class="clip-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+    <section class="scene s3" data-index="3">
+      <div class="image"></div>
+      <div class="witness-background" id="witnessBackground">
+        <video controls="" id="directFilm" playsinline="" preload="none"></video>
+      </div>
+      <div class="filmshade"></div>
+      <div class="chapter-panel">
+        <div class="copy">
+          <div class="framecode">RECONNECT / 04 
+            <span>●</span>
+          </div>
+          <span class="chapter">04 / WITNESS</span>
+          <h1>Not things.</h1>
+          <p>Someone. Not something.</p>
+          <div class="panel-actions">
+            <button class="film" data-film="dominion">Witness Dominion ↗</button>
+            <button id="witnessToggle">Pause documentary</button>
+          </div>
+          <small class="panel-note">Graphic animal suffering and slaughter.</small>
+          <small class="panel-note" id="witnessStatus">Footage from Dominion · Farm Transparency Project · CC BY 4.0</small>
+        </div>
+      </div>
+    </section>
+    <section class="scene s4" data-index="4">
+      <div class="image"></div>
+      <video class="cinematic-video" muted="" playsinline="" preload="none"></video>
+      <div class="chapter-panel">
+        <div class="copy">
+          <div class="framecode">RECONNECT / 05 
+            <span>●</span>
+          </div>
+          <span class="chapter">05 / EARTH</span>
+          <h1>There is no away.</h1>
+          <p>What we destroy, we depend on.</p>
+          <div class="panel-actions">
+            <button class="film" data-film="earth">Watch the evidence ↗</button>
+          </div>
+          <small>Documentary reporting · environmental destruction</small>
+        </div>
+        <div class="media-credit">
+          <a class="clip-source" rel="noopener" target="_blank">Source</a>
+          <button aria-label="Next film clip" class="clip-next">Next film ↗</button>
+          <span class="clip-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+    <section class="scene s5" data-index="5">
+      <div class="image"></div>
+      <div class="copy">
+        <span class="chapter">06 / RETURN TO YOURSELF</span>
+        <div class="breathing-stage">
+          <div class="orbit o1"></div>
+          <div class="orbit o2"></div>
+          <div class="orbit o3"></div>
+          <div id="livingOrb">
+            <div class="orbcore"></div>
+          </div>
+          <div class="breathwords">
+            <strong id="breathCue">Be here.</strong>
+            <span id="breathCount">A moment for yourself</span>
+          </div>
+        </div>
+        <div class="breathtrack">
+          <div id="breathFill"></div>
+        </div>
+        <button id="breathStart">Begin breathing</button>
+        <button hidden="" id="hold">Stay here</button>
+        <small>Gentle breaths. No holds. Stop if uncomfortable.</small>
+      </div>
+    </section>
+    <section class="scene s6" data-index="6" style="--photo:url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&amp;fit=crop&amp;w=1800&amp;q=85')">
+      <div class="image"></div>
+      <video class="cinematic-video" muted="" playsinline="" preload="none"></video>
+      <div class="filmshade"></div>
+      <div class="chapter-panel">
+        <div class="copy">
+          <div class="framecode">RECONNECT / 07 
+            <span>●</span>
+          </div>
+          <span class="chapter">07 / RETURN</span>
+          <h1>We can heal.</h1>
+          <p>Compassion is a choice.</p>
+        </div>
+        <div class="media-credit">
+          <a class="clip-source" rel="noopener" target="_blank">Source</a>
+          <button aria-label="Next film clip" class="clip-next">Next film ↗</button>
+          <span class="clip-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+    <section class="scene s7" data-index="7">
+      <div class="image"></div>
+      <video class="cinematic-video" muted="" playsinline="" preload="none"></video>
+      <div class="chapter-panel">
+        <div class="copy">
+          <div class="framecode">RECONNECT / 08 
+            <span>●</span>
+          </div>
+          <span class="chapter">08 / ACTION</span>
+          <h1>Be the <span>change.</span></h1>
+          <p>Begin with one choice.</p>
+          <div class="actions">
+            <a href="https://michaelsboost.com/govegan/" rel="noopener" target="_blank">Live vegan ↗</a>
+            <a href="https://michaelsboost.com/Beacon/" rel="noopener" target="_blank">Explore Beacon ↗</a>
+            <button data-archive="#free">Open-source library ↗</button>
+            <a href="https://michaelsboost.com/maqeena/" rel="noopener" target="_blank">Maqeena · ancestral knowledge ↗</a>
+          </div>
+          <button class="finish" data-archive="#nav">Continue to my work ↓</button>
+        </div>
+        <div class="media-credit">
+          <a class="clip-source" rel="noopener" target="_blank">Source</a>
+          <button aria-label="Next film clip" class="clip-next">Next film ↗</button>
+          <span class="clip-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="controls">
+    <button aria-label="Previous chapter" id="prev">←</button>
+    <div id="steps"></div>
+    <button aria-label="Next chapter" id="next">↓</button>
+  </footer>
+  <div id="progress"></div>
+  <dialog id="screen">
+    <button id="closeFilm">Close ×</button>
+    <h2 id="filmTitle"></h2>
+    <p id="warning"></p>
+    <div id="player"></div>
+    <a id="external" rel="noopener" target="_blank">Open documentary source ↗</a>
+    <button id="playFilm">Load film</button>
+  </dialog>
+</div>
+
+
+<div id="archive" hidden>
+  <button id="backCinema" aria-label="Return to RECONNECT">← RECONNECT</button>
+  <div x-data="App()"  class="bg-white text-black transition-all"
+    :class="{'dark:bg-black dark:text-white': dark}" >
+
+    <header class="absolute -top-1 -inset-x-1 z-10">
       <nav class="flex justify-center align-center pb-4">
         <!-- site logo -->
         <div class="flex flex-col align-center">
@@ -38,7 +240,7 @@
     <main id="appScroll" class="absolute inset-0 py-32 overflow-auto" :class="dark ? 'bg-black text-white' : 'bg-white text-black'">
       <div class="grid place-items-center h-full p-4">
         <!-- screens -->
-        <article x-data="observeSections()" x-init="init()">
+        <article x-data="observeSections()">
           
           <!-- bio -->
           <div x-show="view && window.location.hash === '#bio'" data-view="bio" :class="{
@@ -793,8 +995,6 @@
         </article>
       </div>
     </main>
-</div>
 
-<script src="https://michaelsboost.com/TailwindCSSMod/tailwind-mod.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.1.1/gsap.min.js" defer></script>
+  </div>
+</div>

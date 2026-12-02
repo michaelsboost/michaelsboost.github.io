@@ -1,0 +1,131 @@
+h1, .inter {
+  font-family: 'Inter', sans-serif!important;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+a {
+  display: inline-block;
+}
+a, [data-view="nav"] img {
+  transition: transform 0.3s ease;
+}
+
+header a:hover,
+footer a:hover,
+[data-view="nav"] img:hover {
+  transform: scale(1.1);
+}
+
+header a:hover > svg path:not(.no-animation),
+footer a:hover > svg path:not(.no-animation) {
+  transform: scale(1.0);
+  transform-origin: center center;
+  animation: pop 0.3s ease;
+}
+
+[data-view="bio"] a:hover svg:not(.no-animation),
+[data-view="nav"] a:hover svg:not(.no-animation) {
+  transform: scale(1.25);
+  animation: pop 0.3s ease;
+}
+
+.nav {
+  padding: 1rem 2rem; 
+  margin-top: 1rem; 
+  width: 100%; 
+  border-width: 1px; 
+  border-style: solid; 
+  line-height: 1.5; 
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms; 
+  transition-duration: 150ms; 
+}
+
+[data-theme=light] .nav { border-color: #000; }
+[data-theme=light] .nav:hover { color:#fff; background:#000; }
+
+[data-theme=dark] .nav { border-color: #fff; }
+[data-theme=dark] .nav:hover { color:#000; background:#fff; }
+
+@keyframes pop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(2) rotate(360deg);
+  }
+  100% {
+    transform: scale(1.5) rotate(0deg);
+  }
+}
+
+.type-it {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.6;
+}
+
+/* Add blinking cursor during animation */
+.type-it::after {
+  content: '|';
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 1.25s ease-out forwards;
+}
+
+:root {
+  --theme-transition-speed: 0.25s;
+  --theme-transition-timing: ease-in-out;
+}
+
+/* Graceful Theme Transition */
+* {
+  transition: background-color var(--theme-transition-speed) var(--theme-transition-timing), 
+              color var(--theme-transition-speed) var(--theme-transition-timing), 
+              border-color var(--theme-transition-speed) var(--theme-transition-timing),
+              fill var(--theme-transition-speed) var(--theme-transition-timing),
+              stroke var(--theme-transition-speed) var(--theme-transition-timing);
+}
+/* Keep the GitHub catalog controls understated. */
+.project-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.project-controls input {
+  flex-basis: 100%;
+}
+.project-status, .project-refresh {
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+.project-refresh {
+  margin-left: auto;
+}
+.project-refresh:disabled {
+  opacity: 0.4;
+}
